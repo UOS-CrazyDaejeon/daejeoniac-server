@@ -16,7 +16,7 @@ jobs:
     env:
       AWS_REGION: ap-northeast-2
       ECR_REPOSITORY: daejeoniac-server
-      EC2_INSTANCE_ID: i-0f20d64b6435f0903
+      EC2_INSTANCE_ID: i-08c2f508f0981bd52
 
     steps:
       - name: Checkout

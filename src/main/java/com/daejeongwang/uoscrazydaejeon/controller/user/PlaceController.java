@@ -21,13 +21,14 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/api/v1/places")
 @RequiredArgsConstructor
 @Tag(name = "Place", description = "장소 조회 API")
 public class PlaceController {
-    private static final long LOCATION_BYPASS_MEMBER_ID = 2L;
+    private static final Set<Long> LOCATION_BYPASS_MEMBER_IDS = Set.of(2L, 3L);
     private static final double FIXED_LATITUDE = 36.3504;
     private static final double FIXED_LONGITUDE = 127.3848;
 
@@ -178,7 +179,7 @@ public class PlaceController {
                 && authentication.isAuthenticated()
                 && !(authentication instanceof AnonymousAuthenticationToken)) {
             Long memberId = Long.valueOf(authentication.getName());
-            if (memberId == LOCATION_BYPASS_MEMBER_ID) {
+            if (LOCATION_BYPASS_MEMBER_IDS.contains(memberId)) {
                 latitude = FIXED_LATITUDE;
                 longitude = FIXED_LONGITUDE;
             }

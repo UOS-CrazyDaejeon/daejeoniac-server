@@ -32,12 +32,13 @@ import java.time.Clock;
 import java.time.ZoneId;
 import java.util.List;
 import java.util.UUID;
+import java.util.Set;
 
 @Service
 @AllArgsConstructor
 @Slf4j
 public class ReceiptService {
-    private static final long RECEIPT_VERIFICATION_BYPASS_MEMBER_ID = 2L;
+    private static final Set<Long> RECEIPT_VERIFICATION_BYPASS_MEMBER_IDS = Set.of(2L, 3L);
 
     private final ReceiptRepository receiptRepository;
     private final VisitedPlaceRepository visitedPlaceRepository;
@@ -243,7 +244,7 @@ public class ReceiptService {
         }
 
         Long memberId = receipt.getVisitedPlace().getMember().getId();
-        if (memberId == RECEIPT_VERIFICATION_BYPASS_MEMBER_ID) {
+        if (RECEIPT_VERIFICATION_BYPASS_MEMBER_IDS.contains(memberId)) {
             Instant paidAt = result.getOcrPaidAt() == null
                     ? null
                     : result.getOcrPaidAt().atZone(SEOUL).toInstant();

@@ -27,7 +27,7 @@ import java.util.UUID;
 @Service
 @AllArgsConstructor
 public class PlacePhotoService {
-    private static final long GPS_VERIFICATION_BYPASS_MEMBER_ID = 2L;
+    private static final Set<Long> GPS_VERIFICATION_BYPASS_MEMBER_IDS = Set.of(2L, 3L);
     private static final Set<String> SUPPORTED_IMAGE_CONTENT_TYPES = Set.of(
             "image/jpeg",
             "image/png",
@@ -49,7 +49,7 @@ public class PlacePhotoService {
         Place place = placeRepository.findById(placeId)
                 .orElseThrow(() -> new ResourceNotFoundException("장소가 없습니다."));
 
-        if (member.getId() != GPS_VERIFICATION_BYPASS_MEMBER_ID) {
+        if (!GPS_VERIFICATION_BYPASS_MEMBER_IDS.contains(member.getId())) {
             placeProximityVerifier.verifyNearPlace(
                     place,
                     request.getLatitude(),
@@ -104,7 +104,7 @@ public class PlacePhotoService {
         PlacePhoto placePhoto = placePhotoRepository.findByIdAndMember_Id(placePhotoId, memberId)
                 .orElseThrow(() -> new ResourceNotFoundException("장소 사진이 없거나 본인이 등록한 사진이 아닙니다."));
 
-        if (memberId != GPS_VERIFICATION_BYPASS_MEMBER_ID) {
+        if (!GPS_VERIFICATION_BYPASS_MEMBER_IDS.contains(memberId)) {
             placeProximityVerifier.verifyNearPlace(
                     placePhoto.getPlace(),
                     request.getLatitude(),

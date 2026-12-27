@@ -26,7 +26,7 @@ import java.util.Set;
 @Service
 @RequiredArgsConstructor
 public class VisitVerificationService {
-    private static final long GPS_VERIFICATION_BYPASS_MEMBER_ID = 2L;
+    private static final Set<Long> GPS_VERIFICATION_BYPASS_MEMBER_IDS = Set.of(2L, 3L);
 
     private final VisitedPlaceRepository visitedPlaceRepository;
     private final ReceiptRepository receiptRepository;
@@ -43,7 +43,7 @@ public class VisitVerificationService {
         Place place = placeRepository.findById(placeId)
                 .orElseThrow(() -> new ResourceNotFoundException("장소가 없습니다."));
 
-        if (member.getId() != GPS_VERIFICATION_BYPASS_MEMBER_ID) {
+        if (!GPS_VERIFICATION_BYPASS_MEMBER_IDS.contains(member.getId())) {
             if (request == null) {
                 throw new IllegalArgumentException("위치정보가 필요합니다.");
             }

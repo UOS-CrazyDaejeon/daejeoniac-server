@@ -37,8 +37,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @Slf4j
 public class ReceiptService {
-    private static final long RECEIPT_VERIFICATION_BYPASS_MEMBER_ID_1 = 3L;
-    private static final long RECEIPT_VERIFICATION_BYPASS_MEMBER_ID_2 = 6L;
+    private static final long RECEIPT_VERIFICATION_BYPASS_MEMBER_ID = 2L;
 
     private final ReceiptRepository receiptRepository;
     private final VisitedPlaceRepository visitedPlaceRepository;
@@ -244,8 +243,7 @@ public class ReceiptService {
         }
 
         Long memberId = receipt.getVisitedPlace().getMember().getId();
-        if (memberId == RECEIPT_VERIFICATION_BYPASS_MEMBER_ID_1
-                || memberId == RECEIPT_VERIFICATION_BYPASS_MEMBER_ID_2) {
+        if (memberId == RECEIPT_VERIFICATION_BYPASS_MEMBER_ID) {
             Instant paidAt = result.getOcrPaidAt() == null
                     ? null
                     : result.getOcrPaidAt().atZone(SEOUL).toInstant();

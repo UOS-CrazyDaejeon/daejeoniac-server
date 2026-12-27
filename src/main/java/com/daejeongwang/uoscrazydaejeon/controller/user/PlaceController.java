@@ -27,8 +27,7 @@ import java.util.List;
 @RequiredArgsConstructor
 @Tag(name = "Place", description = "장소 조회 API")
 public class PlaceController {
-    private static final long LOCATION_BYPASS_MEMBER_ID_1 = 3L;
-    private static final long LOCATION_BYPASS_MEMBER_ID_2 = 6L;
+    private static final long LOCATION_BYPASS_MEMBER_ID = 2L;
     private static final double FIXED_LATITUDE = 36.3504;
     private static final double FIXED_LONGITUDE = 127.3848;
 
@@ -179,8 +178,7 @@ public class PlaceController {
                 && authentication.isAuthenticated()
                 && !(authentication instanceof AnonymousAuthenticationToken)) {
             Long memberId = Long.valueOf(authentication.getName());
-            if (memberId == LOCATION_BYPASS_MEMBER_ID_1
-                    || memberId == LOCATION_BYPASS_MEMBER_ID_2) {
+            if (memberId == LOCATION_BYPASS_MEMBER_ID) {
                 latitude = FIXED_LATITUDE;
                 longitude = FIXED_LONGITUDE;
             }

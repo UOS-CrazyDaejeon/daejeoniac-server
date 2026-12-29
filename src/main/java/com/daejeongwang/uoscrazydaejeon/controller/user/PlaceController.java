@@ -29,8 +29,8 @@ import java.util.Set;
 @Tag(name = "Place", description = "장소 조회 API")
 public class PlaceController {
     private static final Set<Long> LOCATION_BYPASS_MEMBER_IDS = Set.of(2L, 3L);
-    private static final double FIXED_LATITUDE = 36.3504;
-    private static final double FIXED_LONGITUDE = 127.3848;
+    private static final double FIXED_LATITUDE = 36.3277;
+    private static final double FIXED_LONGITUDE = 127.4273;
 
     private final PlaceService placeService;
     private final PlaceClickLogService placeClickLogService;

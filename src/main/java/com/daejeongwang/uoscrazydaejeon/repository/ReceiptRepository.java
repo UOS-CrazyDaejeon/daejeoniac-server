@@ -34,7 +34,11 @@ public interface ReceiptRepository extends JpaRepository<Receipt, Long> {
 
     Optional<Receipt> findByVisitedPlace(VisitedPlace visitedPlace);
 
-    Optional<Receipt> findByVisitedPlace_IdAndVisitedPlace_Member_Id(Long visitedPlaceId, Long memberId);
+    Optional<Receipt> findByVisitedPlace_IdAndVisitedPlace_Member_IdAndVerifyStatus(
+            Long visitedPlaceId,
+            Long memberId,
+            Receipt.ReceiptStatus verifyStatus
+    );
 
     Page<Receipt> findAllByVisitedPlace_Member_IdAndVerifyStatusOrderByRequestedAtDesc(
             Long memberId,

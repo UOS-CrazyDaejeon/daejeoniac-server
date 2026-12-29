@@ -31,12 +31,10 @@ public class RewardDrawService {
     // 상품 뽑기 로직
     @Transactional
     public RewardDrawResponse drawReward(Long memberId, Long visitedPlaceId) {
-        Receipt receipt = receiptRepository.findByVisitedPlace_IdAndVisitedPlace_Member_Id(visitedPlaceId, memberId)
+        // 거절된 영수증이 여러 건 남아 있을 수 있으므로 승인된 영수증만 조회
+        Receipt receipt = receiptRepository.findByVisitedPlace_IdAndVisitedPlace_Member_IdAndVerifyStatus(
+                        visitedPlaceId, memberId, Receipt.ReceiptStatus.APPROVED)
                 .orElseThrow(() -> new IllegalArgumentException("승인된 영수증이 아니거나 방문한 장소 아닙니다."));
-
-        if(receipt.getVerifyStatus() != Receipt.ReceiptStatus.APPROVED) {
-            throw new IllegalStateException("승인된 영수증만 뽑기할 수 있습니다.");
-        }
 
         if (receipt.getVerificationType() == Receipt.VerificationType.PASSED) {
             return drawVisitReward(memberId, receipt);

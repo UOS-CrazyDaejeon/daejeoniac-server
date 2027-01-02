@@ -3,6 +3,7 @@ package com.daejeongwang.uoscrazydaejeon.service;
 import com.daejeongwang.uoscrazydaejeon.dto.RecommendationSession;
 import com.daejeongwang.uoscrazydaejeon.dto.response.RecommendationSessionPlaceResponse;
 import com.daejeongwang.uoscrazydaejeon.dto.response.RecommendationSessionResponse;
+import com.daejeongwang.uoscrazydaejeon.dto.response.RecommendedPlaceResponse;
 import com.daejeongwang.uoscrazydaejeon.entity.Place;
 import com.daejeongwang.uoscrazydaejeon.repository.PlaceClickLogRepository;
 import com.daejeongwang.uoscrazydaejeon.repository.PlaceRepository;
@@ -78,6 +79,13 @@ public class RecommendationSessionService {
         return MEMBER_PLACE_SESSION_KEY_PREFIX + memberId + ":place:" + placeId;
     }
 
+    private String resolveTag(RecommendedPlaceResponse recommendation, Place place) {
+        if (recommendation.getTag() != null) {
+            return recommendation.getTag();
+        }
+        return place == null ? null : place.getTag();
+    }
+
     public RecommendationSessionResponse getSession(Long memberId, UUID sessionId) {
         String key = SESSION_KEY_PREFIX + sessionId;
 
@@ -121,7 +129,7 @@ public class RecommendationSessionService {
                     return new RecommendationSessionPlaceResponse(
                             recommendation.getPlaceId(),
                             place == null ? null : place.getPlaceName(),
-                            place == null ? null : place.getTag(),
+                            resolveTag(recommendation, place),
                             viewerCountsByPlaceId.getOrDefault(recommendation.getPlaceId(), 0L),
                             recommendation.getReason()
                     );

@@ -14,5 +14,6 @@ import lombok.NoArgsConstructor;
 public class RecommendedPlaceResponse {
     @NotNull
     private Long placeId;
+    private String tag;
     private String reason;
 }

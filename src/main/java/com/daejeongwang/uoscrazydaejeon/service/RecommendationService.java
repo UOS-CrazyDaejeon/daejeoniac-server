@@ -213,7 +213,6 @@ public class RecommendationService {
         return recommendations.stream()
                 .map(item -> RecommendedPlaceResponse.builder()
                         .placeId(item.getPlaceId())
-                        .tag(item.getTag())
                         .reason(item.getRecommendationReason())
                         .build())
                 .toList();
